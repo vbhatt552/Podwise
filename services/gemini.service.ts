@@ -18,18 +18,18 @@ export const generateScript = async (articleContent: string) => {
         });
         
         const rawResponse = response.candidates[0].content.parts[0].text;
-        console.log("Raw response:", rawResponse);
+       // console.log("Raw response:", rawResponse);
         
         // Clean the response - remove markdown code blocks
         const cleanedResponse = rawResponse
-            .replace(/```json\s*/g, '')  // Remove ```json
-            .replace(/```\s*/g, '')      // Remove ```
+            .replace(/```json\s*/g, '')  
+            .replace(/```\s*/g, '')      
             .trim();
         
-        console.log("Cleaned response:", cleanedResponse);
+       // console.log("Cleaned response:", cleanedResponse);
         
         const answer = JSON.parse(cleanedResponse);
-        console.log("Parsed answer:", answer);
+       // console.log("Parsed answer:", answer);
         return answer;
         
     } catch (error) {

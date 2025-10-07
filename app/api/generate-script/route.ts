@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateScript } from '@/services/gemini.service'
-import { scrapeContent } from '@/services/contentScraping'
+import { scrapedContent } from '@/services/contentScraping'
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Scrape content from URL
-    const articleContent = await scrapeContent(url);
+    const articleContent = await scrapedContent(url);
     
     // Generate conversation using Gemini
     const conversation = await generateScript(articleContent);
