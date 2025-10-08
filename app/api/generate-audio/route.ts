@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-
+import { generateAudio } from '@/services/murf'
 export async function POST(request: NextRequest) {
   try {
     const { conversation } = await request.json()
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     await new Promise(resolve => setTimeout(resolve, 5000))
 
     // Mock audio URL - in real implementation, this would be the actual audio file URL
-    const mockAudioUrl = 'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav'
+    const mockAudioUrl = await generateAudio();
 
     return NextResponse.json({
       success: true,

@@ -9,9 +9,9 @@ Instructions:
 1. Convert the article content into a **dialogue** between a "host" and a "guest".
 2. The "host" introduces topics, asks questions, and guides the conversation.
 3. The "guest" explains the concepts, gives insights, and responds naturally.
-4. Keep each line concise (1–3 sentences) for smooth TTS conversion.
+4. Keep each line concise (6–7 sentences) for smooth TTS conversion.
 5. Make it engaging, conversational, and informative.
-6. Generate at least 10–15 dialogue turns (more if the content is long).
+6. Generate at least 15–20 dialogue turns (more if the content is long).
 
 **IMPORTANT: Return ONLY valid JSON, no markdown formatting, no code blocks, no explanations.**
 
