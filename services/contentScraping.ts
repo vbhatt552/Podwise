@@ -1,22 +1,60 @@
 import {extract} from "@extractus/article-extractor";
-import {convert} from "html-to-text"
-export const scrapedContent = async(url: string)=>{
-    try{
-        const article = await extract(url);
-        //console.log(article);
-        if (!article || !article.content) {
-            throw new Error("Failed to extract article content");
-          }
-          
-        
-          const cleanText = await convert(article.content);
-       // console.log(cleanText);
-     const limitedText = cleanText.slice(0, 8000);
-       // console.log(limitedText);
-        return limitedText;
-    //return cleanText;
-    }catch(e){
-        console.error("Error scraping content:", e);
-        throw new Error("Failed to scrape content");
-    }
+import {convert} from "html-to-text";
+import { logger } from "../utils/debug-utils/logger";
+import { withTiming } from "../utils/performance";
+import { AppError } from "../utils/debug-utils/errorHandler";
+
+export const scrapedContent = async(url: string) => {
+    const requestId = Math.random().toString(36).substr(2, 9);
+    
+    return withTiming(async () => {
+        try {
+            logger.debug(`[${requestId}] Starting content scraping for URL: ${url}`);
+            
+            const article = await extract(url);
+            logger.debug(`[${requestId}] Article extraction completed`, {
+                hasContent: !!article?.content,
+                contentLength: article?.content?.length || 0,
+                title: article?.title || 'No title'
+            });
+            
+            if (!article || !article.content) {
+                throw new AppError("Failed to extract article content", 'CONTENT_EXTRACTION_FAILED', 400, {
+                    url,
+                    hasArticle: !!article,
+                    hasContent: !!article?.content
+                });
+            }
+            
+            const cleanText = await convert(article.content);
+            logger.debug(`[${requestId}] HTML to text conversion completed`, {
+                originalLength: article.content.length,
+                cleanLength: cleanText.length
+            });
+            
+            const limitedText = cleanText.slice(0, 8000);
+            logger.info(`[${requestId}] Content scraping successful`, {
+                finalLength: limitedText.length,
+                wasTruncated: cleanText.length > 8000,
+                url
+            });
+            
+            return limitedText;
+        } catch (error) {
+            logger.error(`[${requestId}] Content scraping failed`, {
+                error: error instanceof Error ? error.message : 'Unknown error',
+                url,
+                stack: error instanceof Error ? error.stack : undefined
+            });
+            
+            if (error instanceof AppError) {
+                throw error;
+            }
+            
+            throw new AppError(`Failed to scrape content: ${error instanceof Error ? error.message : 'Unknown error'}`, 'SCRAPING_ERROR', 500, {
+                url,
+                originalError: error instanceof Error ? error.message : 'Unknown error'
+            });
+        }
+    }, `scrapedContent-${requestId}`);
 };
