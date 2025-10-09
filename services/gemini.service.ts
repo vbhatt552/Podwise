@@ -15,6 +15,9 @@ export const generateScript = async (articleContent: string) => {
         const response = await ai.models.generateContent({
             model: "gemini-2.0-flash",
             contents: prompt,
+            config: {
+            responseMimeType: "application/json",
+            }
         });
         
         const rawResponse = response.candidates[0].content.parts[0].text;
@@ -29,7 +32,7 @@ export const generateScript = async (articleContent: string) => {
        // console.log("Cleaned response:", cleanedResponse);
         
         const answer = JSON.parse(cleanedResponse);
-       // console.log("Parsed answer:", answer);
+       console.log("Parsed answer:", answer);
         return answer;
         
     } catch (error) {

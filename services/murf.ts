@@ -1,16 +1,18 @@
 import axios from "axios";
 
 
-export const generateAudio = async () => {
+export const generateAudio = async (conversation: any) => {
+    const text = conversation[0].content;
     const data =  {
-        text:"Hello I am Vipul Bhatt and I am a software engineer",
+        text:text,
         voiceId:"en-IN-aarav"
     };
-    const response = await axios.post("https://api.murf.ai/v1/speech/generate",data,{
+    const api_key = process.env.MURF_API_KEY;
+    const response = await axios.post("https://api.murf.ai/v1/speech/stream",data,{
         headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
-            "api-key": process.env.MURF_API_KEY,
+            "api-key": api_key,
         },
     });
     return response.data.audioFile;

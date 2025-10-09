@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     await new Promise(resolve => setTimeout(resolve, 5000))
 
     // Mock audio URL - in real implementation, this would be the actual audio file URL
-    const mockAudioUrl = await generateAudio();
+    const mockAudioUrl = await generateAudio(conversation);
 
     return NextResponse.json({
       success: true,
