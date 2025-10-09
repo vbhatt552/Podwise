@@ -1,7 +1,7 @@
 import axios from "axios";
 import { voicePack } from "../utils/voicePack";
 import { logger } from "../utils/debug-utils/logger";
-import { withTiming } from "../utils/performance";
+import { withTiming } from "../utils/debug-utils/performance";
 import { AppError } from "../utils/debug-utils/errorHandler";
 
 export const generateAudio = async (conversation: any) => {

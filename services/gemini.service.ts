@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { podcastPrompt } from "@/prompts/podcastPrompt";
 import { logger } from "@/utils/debug-utils/logger";
-import { withTiming } from "@/utils/performance";
+import { withTiming } from "@/utils/debug-utils/performance";
 import { AppError } from "@/utils/debug-utils/errorHandler";
 
 const apiKey = process.env.GEMINI_API_KEY;
