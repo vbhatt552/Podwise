@@ -4,43 +4,49 @@
 graph TD
     A["User enters website URL"] --> B["UrlInput Component"]
     B --> C["POST /api/generate-script"]
-    C --> D["LoadingSpinner: Analyzing webpage..."]
-    D --> E["ConversationViewer: Display chat bubbles"]
-    E --> F["User clicks Generate Audio"]
-    F --> G["AudioGenerator Component"]
-    G --> H["POST /api/generate-audio"]
-    H --> I["LoadingSpinner: Converting to audio..."]
-    I --> J["AudioPlayer: Play podcast"]
-    J --> K["Download/Regenerate options"]
-    K --> L["Create Another Podcast"]
-    L --> A
+    C --> D["Content Scraping Service"]
+    D --> E["LoadingSpinner: Analyzing webpage..."]
+    E --> F["ConversationViewer: Display chat bubbles"]
+    F --> G["User clicks Generate Audio"]
+    G --> H["AudioGenerator Component"]
+    H --> I["POST /api/generate-audio"]
+    I --> J["LoadingSpinner: Converting to audio..."]
+    J --> K["AudioPlayer: Play podcast"]
+    K --> L["Download/Regenerate options"]
+    L --> M["Create Another Podcast"]
+    M --> A
 
     subgraph "Frontend Components"
         B
-        D
         E
-        G
-        I
+        F
+        H
         J
+        K
     end
 
     subgraph "API Routes"
         C
-        H
+        I
+    end
+
+    subgraph "Services"
+        D
     end
 
     subgraph "User Actions"
         A
-        F
-        K
+        G
         L
+        M
     end
 
     style A fill:#e1f5fe
-    style J fill:#c8e6c9
+    style K fill:#c8e6c9
     style C fill:#fff3e0
-    style H fill:#fff3e0
-    style G fill:#f3e5f5
+    style I fill:#fff3e0
+    style H fill:#f3e5f5
+    style D fill:#fff8e1
 ```
 
 ## 🏗️ Architecture Overview
@@ -90,7 +96,7 @@ graph TB
     B --> J
     F --> K
     H --> L
-    K --> Q
+    K --> P
     L --> M
     M --> N
     M --> O
@@ -184,9 +190,9 @@ sequenceDiagram
 
     U->>UI: Enter URL
     UI->>API: POST /generate-script
-    API->>MG: scrapedContent
+    API->>MG: contentScraping
     MG->>MG: Extract article content
-    MG-->>API: Clean text content
+    MG-->>API: Scraped content
     API->>AI: Analyze content
     AI-->>API: Return conversation
     API-->>UI: JSON response

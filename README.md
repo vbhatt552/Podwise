@@ -21,7 +21,6 @@ Transform any URL into a professional podcast conversation using AI. PodWise scr
 - **Framer Motion** for animations
 - **Murf AI** for text-to-speech
 - **Google Gemini** for conversation generation
-- **Article Extractor** for content scraping
 - **Modular Architecture** for maintainability
 
 ## 🏗️ Architecture
@@ -59,9 +58,9 @@ cd podwise
 ```
 
 2. **Install dependencies**
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
 3. **Set up environment variables**
 ```bash
@@ -69,18 +68,18 @@ cp .env.example .env.local
 ```
 
 Add your API keys to `.env.local`:
-```env
+   ```env
 MURF_API_KEY=your_murf_api_key_here
-GEMINI_API_KEY=your_gemini_api_key_here
-```
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
 
 4. **Run the development server**
-```bash
-npm run dev
-```
+   ```bash
+   npm run dev
+   ```
 
 5. **Open your browser**
-Navigate to [http://localhost:3000](http://localhost:3000)
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## 📖 Usage
 
@@ -123,11 +122,6 @@ Conversation → Voice Assignment → Parallel TTS → Buffer Concatenation → 
 #### 🧠 AI Conversation Flow
 ```typescript
 URL → Content Scraping → Gemini AI → Host/Guest Dialogue → Audio Generation
-```
-
-#### 📄 Content Processing Pipeline
-```typescript
-URL → Article Extraction → HTML to Text → Content Truncation → AI Analysis
 ```
 
 ## 🔧 Configuration
@@ -263,4 +257,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 **Made with ❤️ 
+
 *Transform any content into engaging podcasts with the power of AI*
