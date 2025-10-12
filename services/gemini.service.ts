@@ -12,15 +12,16 @@ if (!apiKey) {
 
 const ai = new GoogleGenAI({apiKey});
 
-export const generateScript = async (articleContent: string) => {
+export const generateScript = async (articleContent: string, articleTitle?: string) => {
     const requestId = Math.random().toString(36).substr(2, 9);
     
     return withTiming(async () => {
         try {
             logger.debug(`[${requestId}] Starting Gemini API call`);
             logger.debug(`[${requestId}] Article content length: ${articleContent.length}`);
+            logger.debug(`[${requestId}] Article title: ${articleTitle || 'No title'}`);
             
-            const prompt = podcastPrompt(articleContent);
+            const prompt = podcastPrompt(articleContent, articleTitle);
             logger.debug(`[${requestId}] Generated prompt, calling Gemini API`);
             
             const response = await ai.models.generateContent({

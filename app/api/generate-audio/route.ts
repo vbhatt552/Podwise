@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { generateAudio } from '@/services/murf'
+import { generateCompletePodcast } from '@/services/podcastGenerator'
 import { logger } from '@/utils/debug-utils/logger'
 import { handleApiError } from '@/utils/debug-utils/errorHandler'
 
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     logger.info(`[${requestId}] Generating multi-voice podcast for ${conversation.length} messages`);
 
     // Generate complete podcast using new modular system
-    const audioBuffer = await generateAudio(conversation);
+    const audioBuffer = await generateCompletePodcast(conversation);
     
     logger.info(`[${requestId}] Multi-voice podcast generated successfully`, {
       audioSize: audioBuffer.length,

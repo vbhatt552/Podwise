@@ -23,15 +23,19 @@ export async function POST(request: NextRequest) {
 
     // Scrape content
     logger.debug(`[${requestId}] Starting content scraping`);
-    const articleContent = await scrapedContent(url);
-    logger.debug(`[${requestId}] Content scraped, length: ${articleContent.length}`);
+    const scrapedData = await scrapedContent(url);
+    logger.debug(`[${requestId}] Content scraped`, {
+      contentLength: scrapedData.content.length,
+      title: scrapedData.title
+    });
     
     // Generate conversation
     logger.debug(`[${requestId}] Starting script generation`);
-    const conversation = await generateScript(articleContent);
+    const conversation = await generateScript(scrapedData.content, scrapedData.title);
     logger.info(`[${requestId}] Script generated successfully`, {
       messageCount: conversation.length,
-      sourceUrl: url
+      sourceUrl: url,
+      articleTitle: scrapedData.title
     });
 
     return NextResponse.json({
@@ -40,6 +44,7 @@ export async function POST(request: NextRequest) {
       metadata: {
         requestId,
         sourceUrl: url,
+        articleTitle: scrapedData.title,
         generatedAt: new Date().toISOString(),
         messageCount: conversation.length
       }

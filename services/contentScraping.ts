@@ -36,10 +36,15 @@ export const scrapedContent = async(url: string) => {
             logger.info(`[${requestId}] Content scraping successful`, {
                 finalLength: limitedText.length,
                 wasTruncated: cleanText.length > 8000,
-                url
+                url,
+                title: article.title
             });
             
-            return limitedText;
+            // Return both content and title
+            return {
+                content: limitedText,
+                title: article.title || 'Untitled Article'
+            };
         } catch (error) {
             logger.error(`[${requestId}] Content scraping failed`, {
                 error: error instanceof Error ? error.message : 'Unknown error',
