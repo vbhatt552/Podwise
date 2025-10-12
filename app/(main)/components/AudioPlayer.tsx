@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Play, Download, Share } from 'lucide-react'
+import { Download } from 'lucide-react'
 
 interface AudioPlayerProps {
   audioUrl: string
@@ -18,22 +18,6 @@ export default function AudioPlayer({ audioUrl, title = "Generated Podcast" }: A
     document.body.removeChild(link)
   }
 
-  const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: title,
-          url: audioUrl,
-        })
-      } catch (err) {
-        console.log('Error sharing:', err)
-      }
-    } else {
-      // Fallback: copy to clipboard
-      navigator.clipboard.writeText(audioUrl)
-      alert('Audio URL copied to clipboard!')
-    }
-  }
 
   return (
     <motion.div
@@ -57,25 +41,15 @@ export default function AudioPlayer({ audioUrl, title = "Generated Podcast" }: A
             Your browser does not support the audio element.
           </audio>
           
-          <div className="flex gap-3 justify-center">
+          <div className="flex justify-center">
             <motion.button
               onClick={handleDownload}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-4 py-2 bg-indigo-100 text-indigo-700 rounded-lg hover:bg-indigo-200 transition-colors"
+              className="flex items-center gap-2 px-6 py-3 bg-indigo-100 text-indigo-700 rounded-lg hover:bg-indigo-200 transition-colors font-semibold"
             >
               <Download className="h-4 w-4" />
-              Download
-            </motion.button>
-            
-            <motion.button
-              onClick={handleShare}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
-            >
-              <Share className="h-4 w-4" />
-              Share
+              Download Podcast
             </motion.button>
           </div>
         </div>

@@ -1,24 +1,15 @@
-import {voicePack} from "@/utils/voicePack";
+import { voicePack } from './voicePack';
 
-export interface VoiceAssigner {
-hostVoice:string;
-guestVoice:string;
-}
+const VOICE_ASSIGNMENTS = (() => {
+    const hostVoices = voicePack.filter(v => v.displayName.includes('(F)'));
+    const guestVoices = voicePack.filter(v => v.displayName.includes('(M)'));
+    
+    return {
+      host: hostVoices[0]?.voiceId || 'en-IN-isha',
+      guest: guestVoices[0]?.voiceId || 'en-IN-eashwar'
+    };
+  })();
 
-export const getVoiceAssignment = (): VoiceAssigner =>{
-const hostVoices = voicePack.filter(v=>v.displayName.includes("(F)"));
-const guestVoices = voicePack.filter(v=>v.displayName.includes("(M)"));
-
-return{
-    hostVoice:hostVoices[0].voiceId||'en-IN-isha',
-    guestVoice:guestVoices[0].voiceId||'en-IN-aarav'
+export const getVoiceForRole = (role: 'host' | 'guest'): string => {
+  return role === 'host' ? VOICE_ASSIGNMENTS.host : VOICE_ASSIGNMENTS.guest;
 };
-};
-
-export const getVoiceForRole = (role:string):string=>{
-    if(role==='host'){
-        return getVoiceAssignment().hostVoice;
-    }
-    return getVoiceAssignment().guestVoice;
-};
-

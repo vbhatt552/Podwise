@@ -40,22 +40,75 @@ const TestPage = () => {
     }
   }
 
+  const testMultiVoiceEndpoint = async () => {
+    setLoading(true)
+    setError(null)
+    setResult(null)
+
+    try {
+      // Test conversation data
+      const testConversation = [
+        { role: 'host', content: 'Welcome to today\'s podcast about artificial intelligence.' },
+        { role: 'guest', content: 'Thank you for having me. AI has revolutionized many industries.' },
+        { role: 'host', content: 'That\'s fascinating! Can you tell us more about the impact?' },
+        { role: 'guest', content: 'Absolutely! AI is transforming healthcare, finance, and education.' }
+      ]
+
+      const response = await fetch('/api/generate-audio', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ conversation: testConversation }),
+      })
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
+
+      // Get the audio blob
+      const blob = await response.blob()
+      const audioUrl = URL.createObjectURL(blob)
+      setResult(audioUrl)
+
+      // Optional autoplay
+      const audio = new Audio(audioUrl)
+      audio.play()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Test New-Gen Endpoint</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-8">Test Audio Generation Endpoints</h1>
         
-        <div className="bg-white rounded-lg shadow-md p-6">
+        <div className="bg-white rounded-lg shadow-md p-6 space-y-4">
           <button
             onClick={testNewGenEndpoint}
             disabled={loading}
-            className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+            className={`w-full px-6 py-3 rounded-lg font-semibold transition-colors ${
               loading
                 ? 'bg-gray-400 cursor-not-allowed'
                 : 'bg-blue-600 hover:bg-blue-700 text-white'
             }`}
           >
-            {loading ? 'Testing...' : 'Test New-Gen Endpoint'}
+            {loading ? 'Testing...' : 'Test Single Voice (New-Gen)'}
+          </button>
+
+          <button
+            onClick={testMultiVoiceEndpoint}
+            disabled={loading}
+            className={`w-full px-6 py-3 rounded-lg font-semibold transition-colors ${
+              loading
+                ? 'bg-gray-400 cursor-not-allowed'
+                : 'bg-green-600 hover:bg-green-700 text-white'
+            }`}
+          >
+            {loading ? 'Testing...' : 'Test Multi-Voice Podcast'}
           </button>
 
           {error && (
