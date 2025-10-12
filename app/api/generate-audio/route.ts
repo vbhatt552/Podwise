@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
   const requestId = Math.random().toString(36).substr(2, 9);
   
   try {
-    logger.info(`[${requestId}] Audio generation request started`);
+    logger.info(`[${requestId}] Multi-voice audio generation request started`);
     
     const { conversation } = await request.json();
     logger.debug(`[${requestId}] Processing conversation`, {
@@ -26,31 +26,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    logger.info(`[${requestId}] Generating audio for conversation with ${conversation.length} messages`);
+    logger.info(`[${requestId}] Generating multi-voice podcast for ${conversation.length} messages`);
 
-    // Generate audio using Murf API
-    const audioUrl = await generateAudio(conversation);
+    // Generate complete podcast using new modular system
+    const audioBuffer = await generateAudio(conversation);
     
-    logger.info(`[${requestId}] Audio generated successfully`, {
-      audioUrl: audioUrl ? 'Present' : 'Missing',
+    logger.info(`[${requestId}] Multi-voice podcast generated successfully`, {
+      audioSize: audioBuffer.length,
       messageCount: conversation.length
     });
 
-    return NextResponse.json({
-      success: true,
-      audioUrl: audioUrl,
-      metadata: {
-        requestId,
-        duration: '3:45', // Mock duration - could be calculated from actual audio
-        format: 'mp3',
-        generatedAt: new Date().toISOString(),
-        messageCount: conversation.length
-      }
+    return new NextResponse(audioBuffer as any, {
+      headers: {
+        'Content-Type': 'audio/mpeg',
+        'Content-Disposition': 'attachment; filename="podcast.mp3"',
+        'Content-Length': audioBuffer.length.toString(),
+        'X-Request-ID': requestId
+      },
     });
 
   } catch (error) {
     const errorResponse = handleApiError(error, 'generate-audio');
-    logger.error(`[${requestId}] Audio generation failed`, {
+    logger.error(`[${requestId}] Multi-voice audio generation failed`, {
       error: errorResponse,
       requestId
     });
