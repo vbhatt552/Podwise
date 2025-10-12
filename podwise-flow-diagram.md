@@ -184,6 +184,9 @@ sequenceDiagram
 
     U->>UI: Enter URL
     UI->>API: POST /generate-script
+    API->>MG: scrapedContent
+    MG->>MG: Extract article content
+    MG-->>API: Clean text content
     API->>AI: Analyze content
     AI-->>API: Return conversation
     API-->>UI: JSON response

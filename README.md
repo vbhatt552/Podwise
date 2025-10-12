@@ -21,6 +21,7 @@ Transform any URL into a professional podcast conversation using AI. PodWise scr
 - **Framer Motion** for animations
 - **Murf AI** for text-to-speech
 - **Google Gemini** for conversation generation
+- **Article Extractor** for content scraping
 - **Modular Architecture** for maintainability
 
 ## 🏗️ Architecture
@@ -122,6 +123,11 @@ Conversation → Voice Assignment → Parallel TTS → Buffer Concatenation → 
 #### 🧠 AI Conversation Flow
 ```typescript
 URL → Content Scraping → Gemini AI → Host/Guest Dialogue → Audio Generation
+```
+
+#### 📄 Content Processing Pipeline
+```typescript
+URL → Article Extraction → HTML to Text → Content Truncation → AI Analysis
 ```
 
 ## 🔧 Configuration
