@@ -262,6 +262,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**Made with ❤️ by the PodWise Team**
-
+**Made with ❤️ 
 *Transform any content into engaging podcasts with the power of AI*
