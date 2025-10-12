@@ -1,4 +1,5 @@
 import {extract} from "@extractus/article-extractor";
+// @ts-ignore
 import * as htmlToText from "html-to-text";
 import { logger } from "../utils/debug-utils/logger";
 import { withTiming } from "../utils/debug-utils/performance";
